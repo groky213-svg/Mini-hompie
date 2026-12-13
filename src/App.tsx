@@ -119,13 +119,24 @@ export default function App() {
       try {
         const parsed: UserHompy[] = JSON.parse(saved);
         const card3dTemplate = INITIAL_TASTE_ITEMS.find((t) => t.id === 'taste_y2k_3d_set_card');
+        const defaultPinUrlMap = new Map<string, string>(
+          INITIAL_TASTE_ITEMS.flatMap((t) => t.pins.map((p) => [p.id, p.buyUrl] as const))
+        );
         return parsed.map((h) => {
           let updatedTasteItems = h.tasteItems.map((item) => {
             const normalizedItem: TasteItem = {
               ...item,
               imageUrl: withBaseUrl(item.imageUrl),
-              model3dUrl: item.model3dUrl ? withBaseUrl(item.model3dUrl) : item.model3dUrl
+              model3dUrl: item.model3dUrl ? withBaseUrl(item.model3dUrl) : item.model3dUrl,
+              pins: item.pins.map((pin) => {
+                const updatedUrl = defaultPinUrlMap.get(pin.id);
+                return updatedUrl ? { ...pin, buyUrl: updatedUrl } : pin;
+              })
             };
+            if (normalizedItem.id === 'taste_y2k_af_henley' && normalizedItem.model3dUrl) {
+              const { model3dUrl: _m, modelLabel: _l, defaultViewMode: _v, studioTheme: _s, ...rest } = normalizedItem;
+              return rest;
+            }
             if (normalizedItem.id === 'taste_y2k_flatlay' && !normalizedItem.model3dUrl) {
               return {
                 ...normalizedItem,
@@ -350,7 +361,14 @@ export default function App() {
     const saved = localStorage.getItem('cy_scrapped_pins');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed: PinItem[] = JSON.parse(saved);
+        const defaultPinUrlMap = new Map<string, string>(
+          INITIAL_TASTE_ITEMS.flatMap((t) => t.pins.map((p) => [p.id, p.buyUrl] as const))
+        );
+        return parsed.map((pin) => {
+          const updatedUrl = defaultPinUrlMap.get(pin.id);
+          return updatedUrl ? { ...pin, buyUrl: updatedUrl } : pin;
+        });
       } catch (e) {
         console.error(e);
       }

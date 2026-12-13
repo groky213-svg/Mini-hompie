@@ -98,7 +98,11 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
       brand: pinBrand.trim() || '빈티지샵',
       price: pinPrice,
       currency: 'KRW',
-      buyUrl: pinUrl.trim() || 'https://www.29cm.co.kr',
+      buyUrl:
+        pinUrl.trim() ||
+        `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(
+          `${pinBrand.trim()} ${pinName.trim()}`.trim()
+        )}`,
       category: pinCategory,
       note: '직접 태그한 아이템'
     };

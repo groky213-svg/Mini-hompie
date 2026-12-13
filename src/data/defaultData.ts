@@ -12,6 +12,16 @@ export function isFictionalAuthor(authorName: string, authorHompyId?: string, ex
   return FICTIONAL_AUTHOR_KEYWORDS.some((kw) => authorName.includes(kw));
 }
 
+const shopUrl = {
+  musinsa: (q: string) => `https://www.musinsa.com/search/goods?keyword=${encodeURIComponent(q)}`,
+  cm29: (q: string) => `https://shop.29cm.co.kr/search?keyword=${encodeURIComponent(q)}`,
+  wconcept: (q: string) => `https://display.wconcept.co.kr/search?kwd=${encodeURIComponent(q)}`,
+  ohou: (q: string) => `https://ohou.se/search/index?query=${encodeURIComponent(q)}`,
+  oliveyoung: (q: string) =>
+    `https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=${encodeURIComponent(q)}`,
+  naver: (q: string) => `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(q)}`
+};
+
 export const INITIAL_MY_ARTWORKS: MyArtworkItem[] = [
   {
     id: 'mywork_1',
@@ -175,7 +185,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '쥬시 꾸뛰르 (Juicy Couture Vintage)',
         price: 48000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.musinsa('핑크 레이스 반팔 티셔츠 Y2K'),
         category: 'fashion',
         note: '밑단 레이스 레이어드와 쇄골 라인이 돋보이는 00년대 핏'
       },
@@ -187,7 +197,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '베이비 패트 (Baby Phat)',
         price: 39000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.naver('벨루어 숏팬츠 라임 Y2K'),
         category: 'fashion',
         note: '타올지처럼 부드럽고 쫀쫀한 벨루어 소재'
       },
@@ -199,7 +209,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '베라 브래들리 (Vera Bradley Vintage)',
         price: 58000,
         currency: 'KRW',
-        buyUrl: 'https://www.wconcept.co.kr',
+        buyUrl: shopUrl.wconcept('핑크 퀼팅 바게트백'),
         category: 'fashion',
         note: '어깨에 딱 걸쳤을 때 겨드랑이에 쏙 들어오는 미니 숄더백'
       },
@@ -211,7 +221,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'Apple (Vintage 2005)',
         price: 89000,
         currency: 'KRW',
-        buyUrl: 'https://smartstore.naver.com',
+        buyUrl: shopUrl.naver('애플 아이팟 나노 빈티지'),
         category: 'etc',
         note: '딸깍딸깍 클릭휠 손맛과 이어폰 줄 감성의 필수템'
       },
@@ -223,7 +233,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'Victoria\'s Secret Pink',
         price: 26000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.naver('빅토리아시크릿 핑크 스트라이프 파우치'),
         category: 'etc',
         note: '반짝이 립글로스와 거울이 들어있는 휴대용 파우치'
       },
@@ -235,7 +245,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '밀레니엄 틴',
         price: 14000,
         currency: 'KRW',
-        buyUrl: 'https://www.wconcept.co.kr',
+        buyUrl: shopUrl.wconcept('핑크 벨벳 헤어밴드 머리띠'),
         category: 'fashion',
         note: '얼굴을 갸름하게 만들어주는 볼륨감 있는 헤어밴드'
       },
@@ -247,7 +257,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'Marc Jacobs',
         price: 74000,
         currency: 'KRW',
-        buyUrl: 'https://www.oliveyoung.co.kr',
+        buyUrl: shopUrl.oliveyoung('마크제이콥스 데이지 오 쏘 프레쉬'),
         category: 'etc',
         note: '꽃잎 캡이 사랑스러운 산뜻한 과일향 향수'
       }
@@ -277,7 +287,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '싸이스타일 셀렉트샵',
         price: 87000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.musinsa('Y2K 빈티지 코디 세트'),
         category: 'fashion',
         note: '3D 뷰어에서 360도 회전 및 확대해 원단과 실루엣을 확인할 수 있는 세트'
       },
@@ -289,7 +299,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '밀레니엄 아카이브',
         price: 42000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.cm29('Y2K 레이어드 이너 탑'),
         category: 'fashion',
         note: '가벼운 착용감과 Y2K 실루엣이 살아있는 데일리 매칭'
       }
@@ -307,9 +317,6 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
     isLiked: true,
     isScrapped: true,
     moodTags: ['#아베크롬비', '#Y2K헨리넥', '#핑크스트라이프', '#하이틴룩'],
-    model3dUrl: withBaseUrl('/models/clothing-set.glb'),
-    modelLabel: '아베크롬비 헨리넥 · 3D 의상 스튜디오',
-    defaultViewMode: '2d',
     pins: [
       {
         id: 'pin_af_henley_1',
@@ -319,7 +326,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'Abercrombie & Fitch Vintage',
         price: 54000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.naver('아베크롬비 핑크 스트라이프 헨리넥 롱슬리브'),
         category: 'fashion',
         note: '허리 라인을 슬림하게 잡아주는 00년대 정통 롱 기장 헨리넥 핏'
       },
@@ -331,7 +338,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '홀리스터 빈티지 (Hollister)',
         price: 19000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.musinsa('화이트 레이스 나시 이너 Y2K'),
         category: 'fashion',
         note: '헨리넥 단추를 2~3개 풀고 레이스 이너를 살짝 보이게 매치하면 완벽'
       }
@@ -362,7 +369,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'NYN Vintage 2000s',
         price: 38000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.musinsa('빈티지 차콜 그레이 카라 반팔 폴로 티셔츠 Y2K'),
         category: 'fashion',
         note: '로우라이즈 데님이나 미니 플리츠 스커트와 찰떡인 레트로 스포티 핏'
       },
@@ -374,7 +381,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '메종 드 빈티지',
         price: 68000,
         currency: 'KRW',
-        buyUrl: 'https://ohou.se',
+        buyUrl: shopUrl.ohou('빈티지 잔꽃무늬 퀼트 이불 스프레드'),
         category: 'interior',
         note: '옷 플랫레이 사진 배경으로도 사랑받는 포근한 플로럴 퀼트'
       }
@@ -405,7 +412,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'Ocean Pacific Vintage',
         price: 46000,
         currency: 'KRW',
-        buyUrl: 'https://www.wconcept.co.kr',
+        buyUrl: shopUrl.naver('오션퍼시픽 파스텔 체크 반팔 셔츠 빈티지'),
         category: 'fashion',
         note: '가벼운 면 체크 원단과 퍼프 캡소매, 허리 잘록한 클래식 프렙 핏'
       },
@@ -417,7 +424,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '밀레니엄 셀렉트',
         price: 18000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.cm29('화이트 골지 크롭 탱크탑'),
         category: 'fashion',
         note: '단추를 살짝 오픈해 아우터처럼 걸쳐도 예쁜 데일리 이너'
       }
@@ -448,7 +455,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '2000s 빈티지 셀렉트',
         price: 42000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.musinsa('핑크 도트 오프숄더 티셔츠 Y2K'),
         category: 'fashion',
         note: '넓은 밑단 밴딩과 7부 소매로 데님·미니스커트 어디에나 잘 어울림'
       },
@@ -460,7 +467,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '로라애슐리 빈티지',
         price: 79000,
         currency: 'KRW',
-        buyUrl: 'https://ohou.se',
+        buyUrl: shopUrl.ohou('빈티지 플로럴 패치워크 퀼트 베드커버'),
         category: 'interior',
         note: '블루·베이지·플로럴 패치워크가 감성적인 빈티지 퀼트'
       }
@@ -487,7 +494,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '삼성 매직스테이션 감성',
         price: 120000,
         currency: 'KRW',
-        buyUrl: 'https://smartstore.naver.com',
+        buyUrl: shopUrl.naver('레트로 베이지 기계식 키보드 빈티지'),
         category: 'etc',
         note: '딸깍딸깍 기계식 버클링 스프링 키보드 소리가 일품'
       },
@@ -499,7 +506,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '아르떼미데 네시노',
         price: 185000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.cm29('아르떼미데 네시노 오렌지 조명'),
         category: 'interior',
         note: '어두운 방에서 켜면 00년대 필름 영화 느낌 연출'
       },
@@ -511,7 +518,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '빈티지 홈',
         price: 49000,
         currency: 'KRW',
-        buyUrl: 'https://ohou.se',
+        buyUrl: shopUrl.ohou('체커보드 러그 빈티지'),
         category: 'interior',
         note: '의자 바퀴 아래 깔아두기 좋은 포근한 러그'
       }
@@ -538,7 +545,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '로라애슐리 빈티지',
         price: 320000,
         currency: 'KRW',
-        buyUrl: 'https://ohou.se',
+        buyUrl: shopUrl.ohou('빈티지 꽃무늬 패브릭 원목 소파'),
         category: 'furniture',
         note: '구스다운 방석이 내장되어 폭신폭신한 착좌감'
       },
@@ -550,7 +557,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '메종 드 빈티지',
         price: 54000,
         currency: 'KRW',
-        buyUrl: 'https://ohou.se',
+        buyUrl: shopUrl.ohou('프렌치 레이스 러플 린넨 커튼'),
         category: 'interior',
         note: '바람 불 때 살랑거리는 빈티지 레이스 패턴'
       },
@@ -562,7 +569,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '일광조명',
         price: 89000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.cm29('일광조명 앤틱 플로어 스탠드'),
         category: 'interior',
         note: '줄을 당겨 켜는 클래식 풀체인 스위치'
       }
@@ -589,7 +596,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: 'Von Dutch Vintage',
         price: 52000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.naver('본더치 트러커 캡 볼캡'),
         category: 'fashion',
         note: '챙을 살짝 구부려 비스듬히 쓰는 게 포인트!'
       },
@@ -601,7 +608,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '클럽 모나코 빈티지',
         price: 68000,
         currency: 'KRW',
-        buyUrl: 'https://www.musinsa.com',
+        buyUrl: shopUrl.musinsa('오버핏 빈티지 후드 집업 Y2K'),
         category: 'fashion',
         note: '소매통이 넓어서 손을 덮는 보호본능 핏'
       },
@@ -613,7 +620,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '카고 마스터',
         price: 59000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.musinsa('카키 스트링 와이드 카고 팬츠'),
         category: 'fashion',
         note: '밑단 스트링을 조여 조거 또는 와이드로 투웨이 연출'
       }
@@ -640,7 +647,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '오디오테크니카',
         price: 219000,
         currency: 'KRW',
-        buyUrl: 'https://smartstore.naver.com',
+        buyUrl: shopUrl.naver('오디오테크니카 LP 턴테이블'),
         category: 'etc',
         note: '초보자도 쓰기 쉬운 완전 자동 구동식'
       },
@@ -652,7 +659,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '마샬 (Marshall)',
         price: 369000,
         currency: 'KRW',
-        buyUrl: 'https://www.29cm.co.kr',
+        buyUrl: shopUrl.cm29('마샬 액톤 스피커'),
         category: 'etc',
         note: '아날로그 황동 노브와 깊은 중저음 사운드'
       },
@@ -664,7 +671,7 @@ export const INITIAL_TASTE_ITEMS: TasteItem[] = [
         brand: '빌라레코드',
         price: 290000,
         currency: 'KRW',
-        buyUrl: 'https://ohou.se',
+        buyUrl: shopUrl.ohou('원목 LP 수납장 오크'),
         category: 'furniture',
         note: 'LP 수납에 딱 맞는 규격의 내추럴 우드'
       }
