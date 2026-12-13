@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build
-        run: npm run build -- --base=/my-mini-hompi/
+        run: npm run build -- --base=/Mini-hompie/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

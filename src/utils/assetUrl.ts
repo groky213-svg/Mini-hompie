@@ -10,6 +10,7 @@ export function withBaseUrl(path: string): string {
   if (NORMALIZED_BASE !== '/' && path.startsWith(NORMALIZED_BASE)) {
     return path;
   }
-  const cleanPath = path.replace(/^\/+/, '');
+  const stalePrefixMatch = path.match(/^\/[^/]+\/((?:assets|models)\/.+)$/);
+  const cleanPath = stalePrefixMatch ? stalePrefixMatch[1] : path.replace(/^\/+/, '');
   return `${NORMALIZED_BASE}${cleanPath}`;
 }
